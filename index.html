@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>nadirtron</title>
+<meta name="claude:search" content="The portfolio of M Nadir K., content creator, 3D graphics artist and cricketer, with a transforming robot theme. A button reshapes a machine between truck and robot, and links lead to GitHub. Dark neon mecha styling with a glowing grid.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Sora:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dfe4ea;--ink:#141a24;--panel:#f4f6f8;--red:#c4262e;--blue:#1d4f9e;--glow:#0a7c99;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10151f;--ink:#e8eef7;--panel:#1b2332;--red:#e0444b;--blue:#3b7ad9;--glow:#4fe3ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10151f;--ink:#e8eef7;--panel:#1b2332;--red:#e0444b;--blue:#3b7ad9;--glow:#4fe3ff;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.6 Sora,system-ui,sans-serif}
+main{max-width:60rem;margin:auto;padding:2rem 1.25rem}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:2rem;align-items:center}
+h1{font-size:clamp(2.6rem,9vw,4.5rem);line-height:1;margin:0 0 1rem;overflow-wrap:anywhere}
+.btn{display:inline-block;font:700 1rem Sora,sans-serif;padding:.7rem 1.3rem;border:0;cursor:pointer;background:var(--red);color:#fff;text-decoration:none;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);margin:0 .4rem .4rem 0}
+.btn.b{background:var(--blue)}.btn:focus-visible,a:focus-visible{outline:3px solid var(--glow);outline-offset:-4px}
+#bot{position:relative;width:280px;height:320px;margin:auto}
+#bot i{position:absolute;transition:all .8s cubic-bezier(.6,-.3,.3,1.3);background:var(--blue);border:3px solid var(--ink)}
+/* truck pose */
+.head{left:190px;top:150px;width:60px;height:40px}
+.chest{left:170px;top:170px;width:90px;height:70px;background:var(--red)!important}
+.armL,.armR{left:30px;top:170px;width:140px;height:35px;background:var(--red)!important}
+.armR{top:205px}
+.legL,.legR{left:20px;top:240px;width:120px;height:20px}
+.legR{left:140px}
+.w1,.w2{width:54px;height:54px;border-radius:50%;background:#333!important;top:242px;left:45px}
+.w2{left:200px}
+.eye{left:222px;top:178px;width:28px;height:18px;background:var(--glow)!important}
+/* robot pose */
+.on .head{left:112px;top:15px;width:56px;height:52px}
+.on .chest{left:88px;top:72px;width:104px;height:92px}
+.on .armL,.on .armR{left:40px;top:76px;width:42px;height:130px}
+.on .armR{left:198px}
+.on .legL,.on .legR{left:90px;top:170px;width:45px;height:135px}
+.on .legR{left:145px}
+.on .w1,.on .w2{left:34px;top:190px}.on .w2{left:192px}
+.on .eye{left:122px;top:32px;width:36px;height:9px}
+h2{margin:3.5rem 0 1rem;border-bottom:4px solid var(--red);padding-bottom:.3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.card{display:block;background:var(--panel);border-left:8px solid var(--blue);padding:1rem 1.2rem;color:inherit;text-decoration:none}
+.card b{font-size:1.2rem;display:block}
+@media(prefers-reduced-motion:reduce){#bot i{transition:none}}
+
+/* neon skin */
+:root:root:root{--bg:#080a1f;--ink:#f2f4ff;--panel:#ffffff0f;--red:#ff2e63;--blue:#3d5bff;--glow:#21f3ff;color-scheme:dark}
+body{background:var(--bg) radial-gradient(circle at 85% 10%,#3d5bff66,transparent 40%),radial-gradient(circle at 0 55%,#ff2e6340,transparent 40%);min-height:100vh}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#21f3ff14 1px,transparent 1px) 0 0/100% 44px,linear-gradient(90deg,#21f3ff14 1px,transparent 1px) 0 0/44px 100%}
+.hero{min-height:75vh}
+h1{font-family:Unbounded,Sora,sans-serif;font-size:clamp(2.2rem,7.5vw,4rem);background:linear-gradient(100deg,var(--glow),#8c7bff,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-family:Unbounded,Sora,sans-serif;border:0}
+.btn{background:linear-gradient(100deg,var(--red),#a22bff)}.btn.b{background:linear-gradient(100deg,var(--blue),#0a8fb0)}
+a.btn:hover,button.btn:hover{filter:brightness(1.2)}
+span.btn{cursor:default}
+#bot{filter:drop-shadow(0 0 18px #21f3ff88)}
+#bot i{border-color:var(--glow);background:linear-gradient(145deg,#5b78ff,#1b2470);border-radius:6px}
+#bot .chest,#bot .armL,#bot .armR{background:linear-gradient(145deg,#ff5c85,#8d1246)!important}
+#bot .w1,#bot .w2{border-radius:50%;background:#0b0d1c!important;border-width:7px}
+#bot .eye{box-shadow:0 0 18px var(--glow)}
+.card{border:1px solid #ffffff26;border-radius:14px;backdrop-filter:blur(8px);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--glow)}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+<div>
+<h1>M Nadir K.</h1>
+<p>Content creator, 3D graphics artist and cricketer. I love cats 🐱</p>
+<button class="btn" id="t" aria-pressed="false">Transform</button>
+<a class="btn b" href="https://github.com/nadirtron" target="_blank" rel="noopener">View GitHub</a>
+</div>
+<div id="bot" role="img" aria-label="A blocky machine that changes between truck and robot"><i class="legL"></i><i class="legR"></i><i class="armL"></i><i class="armR"></i><i class="chest"></i><i class="head"></i><i class="eye"></i><i class="w1"></i><i class="w2"></i></div>
+</section>
+<h2>About me</h2>
+<div class="grid">
+<div class="card"><b>Content creator</b>Making and editing videos with CapCut and VSDC.</div>
+<div class="card"><b>3D graphics artist</b>Building 3D work with Blender and Unity.</div>
+<div class="card"><b>Cricketer</b>At home on the pitch as well as on screen.</div>
+<div class="card"><b>Cat lover</b>Cats are always welcome here.</div>
+</div>
+<h2>Tools</h2>
+<p><span class="btn b">Blender</span><span class="btn b">Unity</span><span class="btn b">CapCut</span><span class="btn b">VSDC</span></p>
+<h2>Education</h2>
+<div class="card"><b>Intermediate in Computer Science</b></div>
+<h2>Projects</h2>
+<div class="grid" id="p"></div>
+</main>
+<script>
+// Add your projects here: {name:"repo-name", text:"What it does"}
+const projects=[];
+const items=projects.length?projects.map(r=>({...r,url:"https://github.com/nadirtron/"+r.name})):[
+{name:"Repositories",text:"Browse my code on GitHub.",url:"https://github.com/nadirtron?tab=repositories"},
+{name:"Starred",text:"Projects I’ve saved.",url:"https://github.com/nadirtron?tab=stars"}];
+for(const r of items){const a=document.createElement('a');a.className='card';a.href=r.url;a.target='_blank';a.rel='noopener';const b=document.createElement('b');b.textContent=r.name;a.append(b,r.text);document.getElementById('p').append(a)}
+const bot=document.getElementById('bot'),btn=document.getElementById('t');
+btn.onclick=()=>btn.setAttribute('aria-pressed',bot.classList.toggle('on'));
+setTimeout(()=>{if(!bot.classList.contains('on'))btn.click()},900);
+</script>
+</body>
+</html>
