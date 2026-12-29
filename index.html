@@ -61,7 +61,13 @@ span.btn{cursor:default}
 #bot .eye{box-shadow:0 0 18px var(--glow)}
 .card{border:1px solid #ffffff26;border-radius:14px;backdrop-filter:blur(8px);transition:transform .2s,border-color .2s}
 .card:hover{transform:translateY(-4px);border-color:var(--glow)}
-@media(prefers-reduced-motion:reduce){.card{transition:none}}
+#vids{grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.vid{display:flex;flex-direction:column;background:var(--panel);border:1px solid #ffffff26;border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}
+.vid:hover{transform:translateY(-4px);border-color:var(--glow)}
+.vid img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#0b0d1c;display:block}
+.vid span{display:block;padding:.85rem 1rem 1rem;font-weight:700;line-height:1.35}
+.lead a{color:var(--glow)}
+@media(prefers-reduced-motion:reduce){.card,.vid{transition:none}}
 </style>
 </head>
 <body>
@@ -72,6 +78,7 @@ span.btn{cursor:default}
 <p>Content creator, 3D graphics artist and cricketer. I love cats 🐱</p>
 <button class="btn" id="t" aria-pressed="false">Transform</button>
 <a class="btn b" href="https://github.com/nadirtron" target="_blank" rel="noopener">View GitHub</a>
+<a class="btn b" href="#cricket">Cricket videos</a>
 </div>
 <div id="bot" role="img" aria-label="A blocky machine that changes between truck and robot"><i class="legL"></i><i class="legR"></i><i class="armL"></i><i class="armR"></i><i class="chest"></i><i class="head"></i><i class="eye"></i><i class="w1"></i><i class="w2"></i></div>
 </section>
@@ -82,6 +89,9 @@ span.btn{cursor:default}
 <div class="card"><b>Cricketer</b>At home on the pitch as well as on screen.</div>
 <div class="card"><b>Cat lover</b>Cats are always welcome here.</div>
 </div>
+<h2 id="cricket">Cricket videos</h2>
+<p class="lead">Indoor tape ball matches, big sixes and highlights from <a href="https://www.youtube.com/@CricVanta-b9g" target="_blank" rel="noopener">Cric Vanta</a>.</p>
+<div class="grid" id="vids"></div>
 <h2>Tools</h2>
 <p><span class="btn b">Blender</span><span class="btn b">Unity</span><span class="btn b">CapCut</span><span class="btn b">VSDC</span></p>
 <h2>Education</h2>
@@ -96,6 +106,48 @@ const items=projects.length?projects.map(r=>({...r,url:"https://github.com/nadir
 {name:"Repositories",text:"Browse my code on GitHub.",url:"https://github.com/nadirtron?tab=repositories"},
 {name:"Starred",text:"Projects I’ve saved.",url:"https://github.com/nadirtron?tab=stars"}];
 for(const r of items){const a=document.createElement('a');a.className='card';a.href=r.url;a.target='_blank';a.rel='noopener';const b=document.createElement('b');b.textContent=r.name;a.append(b,r.text);document.getElementById('p').append(a)}
+const cricket=[
+{id:"gIPGa3CvcYo",title:"5 SIXES IN ONE OVER! | Massive Hitting | Indoor Tape Ball Cricket | CRICVANTA"},
+{id:"P_M2h7hRpEc",title:"Indoor Cricket Match 7 | Target 48 | Amazing Tape Ball Cricket Match | CRICVANTA"},
+{id:"lMJJqGcTnps",title:"SUPER SIXES – PART 2 | CRICVANTA"},
+{id:"dZh8pvBDft8",title:"Indoor Tape Ball Cricket Match 5 | Full Match Highlights & Best Moments | Cricvanta"},
+{id:"MVHJXddZE4k",title:"Super SIXS [Part 1]"},
+{id:"HP2ti6NnEEo",title:"Tape Ball Cricket Match 4 | Full Entertainment & Amazing Shots | Indoor Cricket"},
+{id:"HDcjNAb4sJI",title:"CLEAN BOWLED! | Shocking Wicket in Indoor Cricket | Indoor Cricket Match"},
+{id:"ygJ5XSXhjVA",title:"INDOOR CRICKET MATCH 2 | LAST OVER THRILLER! | FULL ENTERTAINMENT | TAPE BALL CRICKET"},
+{id:"WPpmCsoeeKs",title:"INDOOR CRICKET MATCH | BIG SHOTS & AMAZING BATTING | FULL ENTERTAINMENT | TAPE BALL CRICKET"}];
+function plainTitle(s){const t=document.createElement('textarea');t.innerHTML=s;return t.value}
+function showCricket(list){
+const root=document.getElementById('vids');
+root.replaceChildren();
+for(const v of list){
+const a=document.createElement('a');
+a.className='vid';
+a.href='https://www.youtube.com/watch?v='+v.id;
+a.target='_blank';
+a.rel='noopener';
+const img=document.createElement('img');
+img.src='https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg';
+const title=plainTitle(v.title);
+img.alt='Thumbnail for '+title;
+const s=document.createElement('span');
+s.textContent=title;
+a.append(img,s);
+root.append(a);
+}
+}
+showCricket(cricket);
+fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent('https://www.youtube.com/feeds/videos.xml?channel_id=UChF4NHPKX0YFptBW91g77Vw'))
+.then(r=>r.json())
+.then(data=>{
+if(data.status!=='ok'||!Array.isArray(data.items)||!data.items.length)return;
+const live=data.items.map(item=>{
+const id=((item.link||'').match(/(?:v=|shorts\/)([A-Za-z0-9_-]{11})/)||[])[1];
+return id?{id,title:item.title}:null;
+}).filter(Boolean);
+if(live.length)showCricket(live);
+})
+.catch(()=>{});
 const bot=document.getElementById('bot'),btn=document.getElementById('t');
 btn.onclick=()=>btn.setAttribute('aria-pressed',bot.classList.toggle('on'));
 setTimeout(()=>{if(!bot.classList.contains('on'))btn.click()},900);
